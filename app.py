@@ -6,7 +6,7 @@ app = Flask(__name__)
 CORS(app)   # Libera o acesso do frontend HTML/JS
 
 # [R] READ - Listar todos os itens cadastrados
-@app.route("/itens", methods=['GET'])
+@app.route("/itens", methods=["GET"])
 def listar_itens():
     conn = conectar()
     cursor = conn.cursor(dictionary=True)
@@ -52,7 +52,7 @@ def criar_item():
 @app.route("/itens/<int:id>/devolver", methods=["PUT"])
 def devolver_item(id):
     dados = request.get_json()
-    retirado_por = dados.get("Retirado_Por")
+    retirado_por = dados.get("retirado_por")
 
     if not retirado_por:
         return jsonify({"erro": "Informe o nome de quem retirou o item"}), 400
@@ -62,7 +62,7 @@ def devolver_item(id):
 
     sql = """
         UPDATE itens
-        SET status = 'Devolvido', Retirado_Por = %s
+        SET status = 'Devolvido', retirado_por = %s
         WHERE id = %s
     """
     cursor.execute(sql, (retirado_por, id))

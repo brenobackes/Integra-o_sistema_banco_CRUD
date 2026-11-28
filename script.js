@@ -23,15 +23,15 @@ async function carregarItens() {
                 : '<span>Retirado por: <b>${item.retirado_por}</b></span>';
 
             tr.innerHTML = `
-                <td>${item.id}</td>
-                <td>${item.nome}</td>
-                <td>${item.descricao} || "-"</td>
-                <td>${item.local_encontrado}</td>
-                <td>${item.data_encontro}</td>
+                <td>${item.Id_Itens}</td>
+                <td>${item.Titulo}</td>
+                <td>${item.Descricao} || "-"</td>
+                <td>${item.Local_Encontrado}</td>
+                <td>${item.Data_Encontro}</td>
                 <td>${item.status}</td>
                 <td>
                     ${botaoAcao}
-                    <button onclick="deletarItem(${item.id})"style="background:#b91c1c;">Excluir</button>
+                    <button onclick="deletarItem(${item.Id_Itens})"style="background:#b91c1c;">Excluir</button>
                 </td>
             `;
             tabela.appendChild(tr);
@@ -41,14 +41,14 @@ async function carregarItens() {
     }
 }
 
-async function cadastrarItem(event) {
-    event.preventDefault(); // Impede o carregamento da página
-
+async function cadastrarItem(evento) {
+    evento.preventDefault(); // Impede o carregamento da página
+    
     const novoItem = {
-        titulo: document.getElementById("Titulo").value,
-        descricao: document.getElementById("Descrição").value,
-        local_encontrado: document.getElementById("Local_Encontrado").value,
-        data_encontro: document.getElementById("Data_Encontro").value
+        Titulo: document.getElementById("Titulo").value,
+        Descrição: document.getElementById("Descrição").value,
+        Local_Encontrado: document.getElementById("Local_Encontrado").value,
+        Data_Encontro: document.getElementById("Data_Encontro").value
     };
 
     const resposta = await fetch(API_URL, {
@@ -66,11 +66,11 @@ async function cadastrarItem(event) {
     }
 }
 
-async function devolverItem(id) {
+async function devolverItem(Id_Itens) {
     const nomePessoa = prompt("Digite o nome de quem está retirando o item:");
-    if (!nomePessoa) {
+    if (!nomePessoa) return;
 
-    const resposta = await fetch(`${API_URL}/${id}/devolver`, {
+    const resposta = await fetch(`${API_URL}/${Id_Itens}/devolver`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ retirado_por: nomePessoa })
@@ -81,12 +81,12 @@ async function devolverItem(id) {
     } else {
         alert("Erro ao registrar devolução.");
     }
-}}
+}
 
-async function deletarItem(id) {
+async function deletarItem(Id_Itens) {
     if (!confirm("Tem certeza que deseja excluir este registro?")) return;
 
-    const resposta = await fetch(`${API_URL}/${id}`, {
+    const resposta = await fetch(`${API_URL}/${Id_Itens}`, {
         method: "DELETE"
     });
 
