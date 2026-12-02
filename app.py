@@ -24,7 +24,7 @@ def listar_itens():
 def criar_item():
     dados = request.get_json()
 
-    if not dados.get("Titulo") or not dados.get("Local_Encontrado") or not dados.get("Data_Encontro"):
+    if not dados.get("Titulo") or not dados.get("Local_Encontrado"):
         return jsonify({"erro": "Título, local e data são obrigatórios"}), 400
     
     conn = conectar()
