@@ -18,20 +18,20 @@ async function carregarItens() {
         itens.forEach(item => {
             const tr = document.createElement("tr");
 
-            const botaoAcao = item.status === "Disponivel"
-                ? '<button onclick="devolverItem(${item.id})">Devolver</button>'
-                : '<span>Retirado por: <b>${item.retirado_por}</b></span>';
+            const botaoAcao = item.Status === "Disponivel"
+                ? `<button onclick="devolverItem(${item.Id_Itens})">Devolver</button>`
+                : `<span>Retirado por: <b>${item.Retirado_Por}</b></span>`;
 
             tr.innerHTML = `
                 <td>${item.Id_Itens}</td>
                 <td>${item.Titulo}</td>
-                <td>${item.Descricao} || "-"</td>
+                <td>${item.Descrição || "-"}</td>
                 <td>${item.Local_Encontrado}</td>
                 <td>${item.Data_Encontro}</td>
-                <td>${item.status}</td>
+                <td>${item.Status}</td>
                 <td>
                     ${botaoAcao}
-                    <button onclick="deletarItem(${item.Id_Itens})"style="background:#b91c1c;">Excluir</button>
+                        <button onclick="deletarItem(${item.Id_Itens})" style="background:#b91c1c;">Excluir</button>
                 </td>
             `;
             tabela.appendChild(tr);
@@ -73,7 +73,7 @@ async function devolverItem(Id_Itens) {
     const resposta = await fetch(`${API_URL}/${Id_Itens}/devolver`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ retirado_por: nomePessoa })
+        body: JSON.stringify({ Retirado_Por: nomePessoa })
     });
 
     if (resposta.ok) {

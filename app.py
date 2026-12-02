@@ -11,7 +11,7 @@ def listar_itens():
     conn = conectar()
     cursor = conn.cursor(dictionary=True)
 
-    cursor.execute("SELECT * FROM itens ORDER BY id DESC")
+    cursor.execute("SELECT * FROM itens ORDER BY Id_Itens DESC")
     lista = cursor.fetchall()
 
     cursor.close()
@@ -24,8 +24,8 @@ def listar_itens():
 def criar_item():
     dados = request.get_json()
 
-    if not dados.get("Titulo") or not dados.get("Local_Encontrado"):
-        return jsonify({"erro": "Titulo e local são obrigatórios"}), 400
+    if not dados.get("Titulo") or not dados.get("Local_Encontrado") or not dados.get("Data_Encontro"):
+        return jsonify({"erro": "Título, local e data são obrigatórios"}), 400
     
     conn = conectar()
     cursor = conn.cursor() 
@@ -63,7 +63,7 @@ def devolver_item(id):
     sql = """
         UPDATE itens
         SET status = 'Devolvido', retirado_por = %s
-        WHERE id = %s
+        WHERE Id_Itens = %s
     """
     cursor.execute(sql, (retirado_por, id))
     conn.commit()
